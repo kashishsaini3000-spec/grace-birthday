@@ -7,204 +7,178 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
+
 body{
-    font-family:'Poppins',sans-serif;
-    background:radial-gradient(circle at center,#0c1c3d,#050b1f 70%);
-    color:white;
-    overflow-x:hidden;
+  background:#07142d;
+  color:white;
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
 }
 
-/* FLOATING GREEN PARTICLES */
-canvas{
-    position:fixed;
-    top:0;
-    left:0;
-    z-index:-1;
-}
-
-/* GENERAL SECTION */
 section{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-    position:relative;
-    perspective:1200px;
+  height:100vh;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  overflow:hidden;
 }
 
-/* STAGE TOP LAYER */
-.stage-top{
-    position:absolute;
-    top:0;
-    width:100%;
-    height:45%;
-    background:linear-gradient(to bottom,#2a4c91,#1c2f60);
-    border-bottom-left-radius:100% 30%;
-    border-bottom-right-radius:100% 30%;
-    transform:translateZ(-100px);
+/* PAPER CUT LAYERS */
+.layer{
+  position:absolute;
+  width:120%;
+  height:60%;
+  bottom:0;
+  border-radius:50% 50% 0 0 / 40% 40% 0 0;
+  filter:drop-shadow(0 30px 40px rgba(0,0,0,0.6));
 }
 
-/* STAGE BOTTOM */
-.stage-bottom{
-    position:absolute;
-    bottom:0;
-    width:100%;
-    height:40%;
-    background:linear-gradient(to top,#10224a,#1b3b7a);
-    border-top-left-radius:100% 30%;
-    border-top-right-radius:100% 30%;
-    transform:translateZ(-80px);
+.layer1{background:#0b1f4a; z-index:1;}
+.layer2{background:#12306a; z-index:2;}
+.layer3{background:#1b3d86; z-index:3;}
+.layer4{background:#224da8; z-index:4;}
+
+/* GOLD TITLE */
+.title{
+  font-family:'Playfair Display',serif;
+  font-size:70px;
+  background:linear-gradient(45deg,#d4af37,#f7e7a9);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-align:center;
+  z-index:10;
 }
 
-/* GOLD TEXT */
-.gold{
-    font-family:'Playfair Display',serif;
-    font-size:60px;
-    background:linear-gradient(45deg,#d4af37,#f7e7a9);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-    text-align:center;
+.subtitle{
+  font-size:24px;
+  margin-top:15px;
+  opacity:0.85;
+  z-index:10;
 }
 
-.sub{
-    font-size:22px;
-    margin-top:10px;
-    opacity:0.8;
-}
-
-/* BALLOON */
+/* PAPER BALLOON SVG */
 .balloon{
-    position:absolute;
-    width:160px;
-    animation:float 6s ease-in-out infinite;
-}
-@keyframes float{
-    0%,100%{transform:translateY(0);}
-    50%{transform:translateY(-25px);}
+  width:200px;
+  z-index:5;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,0.5));
 }
 
-/* CASTLE */
+/* CASTLE SVG */
 .castle{
-    width:350px;
-    opacity:0;
-    transform:translateY(100px) scale(0.8);
-    transition:1.5s ease;
-}
-.castle.show{
-    opacity:1;
-    transform:translateY(0) scale(1);
+  width:450px;
+  z-index:5;
+  filter:drop-shadow(0 25px 40px rgba(0,0,0,0.6));
 }
 
 /* CLOUD */
 .cloud{
-    width:300px;
-    opacity:0;
-    transform:translateY(100px);
-    transition:1.5s ease;
-}
-.cloud.show{
-    opacity:1;
-    transform:translateY(0);
+  width:350px;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,0.5));
 }
 
-/* INFO BOX */
 .info{
-    background:rgba(255,255,255,0.1);
-    padding:30px 40px;
-    border-radius:20px;
-    backdrop-filter:blur(10px);
-    font-size:20px;
-    text-align:center;
+  margin-top:30px;
+  background:rgba(255,255,255,0.08);
+  padding:40px 60px;
+  border-radius:25px;
+  backdrop-filter:blur(15px);
+  font-size:22px;
+  text-align:center;
+  line-height:1.6;
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="particles"></canvas>
-
 <!-- HERO SECTION -->
-<section>
-    <div class="stage-top"></div>
-    <div class="stage-bottom"></div>
+<section id="hero">
+  <div class="layer layer1"></div>
+  <div class="layer layer2"></div>
+  <div class="layer layer3"></div>
+  <div class="layer layer4"></div>
 
-    <div class="gold">Grace Turns One</div>
-    <div class="sub">Harshit & Shavya invite you</div>
+  <div class="title">Grace Turns One</div>
+  <div class="subtitle">Harshit & Shavya invite you</div>
 </section>
 
 <!-- BALLOON SECTION -->
-<section>
-    <img src="https://cdn-icons-png.flaticon.com/512/744/744465.png" class="balloon">
-    <div class="info">
-        12 March<br>
-        7:00 PM onwards<br><br>
-        Motel Blue Sapphire<br>
-        Opposite Vaishali Mandapam<br>
-        Dehradun Road, Ram Nagar, Roorkee
-    </div>
+<section id="balloonSection">
+  <svg class="balloon" viewBox="0 0 200 300">
+    <ellipse cx="100" cy="120" rx="60" ry="80" fill="#e3b04b"/>
+    <rect x="80" y="200" width="40" height="40" fill="#c28c2c"/>
+    <line x1="100" y1="200" x2="100" y2="170" stroke="#fff" stroke-width="2"/>
+  </svg>
+
+  <div class="info">
+    12 March<br>
+    7:00 PM onwards<br><br>
+    Motel Blue Sapphire<br>
+    Opposite Vaishali Mandapam<br>
+    Dehradun Road, Ram Nagar, Roorkee
+  </div>
 </section>
 
 <!-- CASTLE SECTION -->
-<section>
-    <img src="https://cdn-icons-png.flaticon.com/512/2437/2437557.png" class="castle" id="castle">
-    <div class="gold" style="font-size:40px;margin-top:20px;">You're Invited</div>
+<section id="castleSection">
+  <svg class="castle" viewBox="0 0 500 300">
+    <rect x="150" y="150" width="200" height="120" fill="#e8d9a1"/>
+    <polygon points="150,150 250,70 350,150" fill="#d4af37"/>
+    <rect x="230" y="190" width="40" height="80" fill="#b08d2f"/>
+  </svg>
+
+  <div class="title" style="font-size:45px;margin-top:20px;">You're Invited</div>
 </section>
 
 <!-- CLOUD SECTION -->
-<section>
-    <img src="https://cdn-icons-png.flaticon.com/512/414/414927.png" class="cloud" id="cloud">
-    <div class="info" style="margin-top:20px;">
-        With Love<br>
-        Harshit, Shavya & Family
-    </div>
+<section id="cloudSection">
+  <svg class="cloud" viewBox="0 0 400 200">
+    <ellipse cx="150" cy="100" rx="100" ry="60" fill="#ffffff"/>
+    <ellipse cx="230" cy="100" rx="80" ry="50" fill="#ffffff"/>
+  </svg>
+
+  <div class="info">
+    With Love<br>
+    Harshit, Shavya & Family
+  </div>
 </section>
 
 <script>
-/* GREEN FLOATING PARTICLES */
-const canvas=document.getElementById("particles");
-const ctx=canvas.getContext("2d");
-canvas.width=window.innerWidth;
-canvas.height=window.innerHeight;
+gsap.registerPlugin(ScrollTrigger);
 
-let particles=[];
-for(let i=0;i<80;i++){
-    particles.push({
-        x:Math.random()*canvas.width,
-        y:Math.random()*canvas.height,
-        r:Math.random()*3+1,
-        d:Math.random()*50
-    });
-}
+/* HERO LAYERS PARALLAX */
+gsap.to(".layer1",{y:-100,scrollTrigger:{trigger:"#hero",scrub:true}});
+gsap.to(".layer2",{y:-150,scrollTrigger:{trigger:"#hero",scrub:true}});
+gsap.to(".layer3",{y:-200,scrollTrigger:{trigger:"#hero",scrub:true}});
+gsap.to(".layer4",{y:-250,scrollTrigger:{trigger:"#hero",scrub:true}});
 
-function draw(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle="rgba(0,255,120,0.7)";
-    particles.forEach(p=>{
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-        ctx.fill();
-        p.y+=0.5;
-        if(p.y>canvas.height)p.y=0;
-    });
-    requestAnimationFrame(draw);
-}
-draw();
+/* BALLOON FLOAT */
+gsap.from(".balloon",{y:200,opacity:0,scrollTrigger:{
+  trigger:"#balloonSection",
+  start:"top 70%",
+  toggleActions:"play none none reverse"
+}});
 
-/* SCROLL TRIGGERS */
-window.addEventListener("scroll",()=>{
-    let castle=document.getElementById("castle");
-    let cloud=document.getElementById("cloud");
+/* CASTLE REVEAL */
+gsap.from(".castle",{scale:0.6,opacity:0,duration:1.5,scrollTrigger:{
+  trigger:"#castleSection",
+  start:"top 70%",
+  toggleActions:"play none none reverse"
+}});
 
-    if(castle.getBoundingClientRect().top<window.innerHeight-100){
-        castle.classList.add("show");
-    }
-    if(cloud.getBoundingClientRect().top<window.innerHeight-100){
-        cloud.classList.add("show");
-    }
-});
+/* CLOUD REVEAL */
+gsap.from(".cloud",{y:150,opacity:0,duration:1.5,scrollTrigger:{
+  trigger:"#cloudSection",
+  start:"top 70%",
+  toggleActions:"play none none reverse"
+}});
 </script>
 
 </body>
