@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grace Turns One</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #fff5f8, #ffeef5);
+    overflow-x: hidden;
+    color: #6d4c57;
+}
+
+/* CONFETTI CANVAS */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* HERO WITH PARALLAX */
+.hero {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    perspective: 1200px;
+}
+
+.layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.castle-back {
+    background-image: url('https://images.unsplash.com/photo-1509644851169-2acc08aa25b5');
+    transform: translateZ(-300px) scale(1.4);
+    z-index: 1;
+}
+
+.castle-front {
+    background-image: url('https://images.unsplash.com/photo-1520975922071-ae7bcd8c2c4b');
+    transform: translateZ(-100px) scale(1.2);
+    z-index: 2;
+    opacity: 0.6;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    background: linear-gradient(45deg,#d4af37,#f7e7a9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px;
+    text-align: center;
+}
+
+.details {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.1);
+    transition: 0.5s ease;
+}
+
+.details:hover {
+    transform: rotateY(10deg) rotateX(6deg);
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1.2s ease;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.footer {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<section class="hero">
+    <div class="layer castle-back"></div>
+    <div class="layer castle-front"></div>
+
+    <div class="hero-content">
+        <h2>With immense joy & love</h2>
+        <h1>Grace Turns One</h1>
+        <p>Harshit & Shavya invite you</p>
+    </div>
+</section>
+
+<section class="fade">
+    <div class="details">
+        <h2>12th March</h2>
+        <p>7:00 PM onwards</p>
+        <p>Motel Blue Sapphire</p>
+        <p>Opposite Vaishali Mandapam</p>
+        <p>Dehradun Road, Ram Nagar, Roorkee</p>
+    </div>
+</section>
+
+<section class="fade">
+    <h2>Join us for an enchanting evening</h2>
+    <p>Filled with love, laughter and magical moments.</p>
+</section>
+
+<section class="footer">
+    With Love,<br>
+    Harshit, Shavya & Family
+</section>
+
+<script>
+/* CONFETTI */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+for (let i = 0; i < 150; i++) {
+    pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 50,
+        color: ["#f7e7a9","#ffd1dc","#d4af37","#ffffff"][Math.floor(Math.random()*4)]
+    });
+}
+
+function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+    });
+    updateConfetti();
+}
+
+function updateConfetti() {
+    pieces.forEach(p => {
+        p.y += 2;
+        if (p.y > canvas.height) {
+            p.y = 0;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+}
+
+setInterval(drawConfetti, 20);
+
+/* PARALLAX SCROLL */
+window.addEventListener("scroll", () => {
+    let scroll = window.scrollY;
+    document.querySelector(".castle-back").style.transform =
+        "translateZ(-300px) scale(1.4) translateY(" + scroll * 0.3 + "px)";
+    document.querySelector(".castle-front").style.transform =
+        "translateZ(-100px) scale(1.2) translateY(" + scroll * 0.5 + "px)";
+});
+
+/* FADE REVEAL */
+const fades = document.querySelectorAll(".fade");
+window.addEventListener("scroll", () => {
+    fades.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+            el.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
