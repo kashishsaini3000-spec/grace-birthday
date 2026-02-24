@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grace Turns One</title>
+<title>Cinematic Scroll Invite</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
 
@@ -15,170 +15,155 @@
 
 body{
   background:#07142d;
-  color:white;
-  font-family:'Poppins',sans-serif;
   overflow-x:hidden;
+  font-family:'Poppins',sans-serif;
 }
 
-section{
+/* Scroll height */
+.spacer{
+  height:500vh;
+}
+
+/* Stage */
+#stage{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
   height:100vh;
-  position:relative;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-direction:column;
   overflow:hidden;
+  perspective:1200px;
 }
 
-/* PAPER CUT LAYERS */
+/* Layers */
 .layer{
   position:absolute;
-  width:120%;
-  height:60%;
-  bottom:0;
-  border-radius:50% 50% 0 0 / 40% 40% 0 0;
-  filter:drop-shadow(0 30px 40px rgba(0,0,0,0.6));
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
 
-.layer1{background:#0b1f4a; z-index:1;}
-.layer2{background:#12306a; z-index:2;}
-.layer3{background:#1b3d86; z-index:3;}
-.layer4{background:#224da8; z-index:4;}
+/* Demo depth colors (replace with real artwork later) */
+.bg{background:radial-gradient(circle at center,#163c82,#07142d);}
+.stars{background:radial-gradient(circle at center,rgba(255,255,255,0.05),transparent);}
+.arch{background:radial-gradient(circle at center,rgba(255,255,255,0.08),transparent);}
 
-/* GOLD TITLE */
+/* Text */
 .title{
+  position:absolute;
+  top:30%;
+  width:100%;
+  text-align:center;
   font-family:'Playfair Display',serif;
   font-size:70px;
   background:linear-gradient(45deg,#d4af37,#f7e7a9);
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
-  text-align:center;
-  z-index:10;
 }
 
 .subtitle{
-  font-size:24px;
-  margin-top:15px;
-  opacity:0.85;
-  z-index:10;
-}
-
-/* PAPER BALLOON SVG */
-.balloon{
-  width:200px;
-  z-index:5;
-  filter:drop-shadow(0 20px 30px rgba(0,0,0,0.5));
-}
-
-/* CASTLE SVG */
-.castle{
-  width:450px;
-  z-index:5;
-  filter:drop-shadow(0 25px 40px rgba(0,0,0,0.6));
-}
-
-/* CLOUD */
-.cloud{
-  width:350px;
-  filter:drop-shadow(0 20px 30px rgba(0,0,0,0.5));
-}
-
-.info{
-  margin-top:30px;
-  background:rgba(255,255,255,0.08);
-  padding:40px 60px;
-  border-radius:25px;
-  backdrop-filter:blur(15px);
-  font-size:22px;
+  position:absolute;
+  top:42%;
+  width:100%;
   text-align:center;
-  line-height:1.6;
+  font-size:24px;
+  color:white;
+}
+
+/* Balloon */
+.balloon{
+  position:absolute;
+  width:200px;
+  left:50%;
+  transform:translateX(-50%);
+  top:60%;
+}
+
+/* Castle */
+.castle{
+  position:absolute;
+  width:400px;
+  left:50%;
+  transform:translateX(-50%);
+  top:110%;
+}
+
+/* Cloud */
+.cloud{
+  position:absolute;
+  width:350px;
+  left:50%;
+  transform:translateX(-50%);
+  top:180%;
 }
 </style>
 </head>
 
 <body>
 
-<!-- HERO SECTION -->
-<section id="hero">
-  <div class="layer layer1"></div>
-  <div class="layer layer2"></div>
-  <div class="layer layer3"></div>
-  <div class="layer layer4"></div>
+<div id="stage">
+
+  <div class="layer bg"></div>
+  <div class="layer stars"></div>
+  <div class="layer arch"></div>
 
   <div class="title">Grace Turns One</div>
   <div class="subtitle">Harshit & Shavya invite you</div>
-</section>
 
-<!-- BALLOON SECTION -->
-<section id="balloonSection">
-  <svg class="balloon" viewBox="0 0 200 300">
-    <ellipse cx="100" cy="120" rx="60" ry="80" fill="#e3b04b"/>
-    <rect x="80" y="200" width="40" height="40" fill="#c28c2c"/>
-    <line x1="100" y1="200" x2="100" y2="170" stroke="#fff" stroke-width="2"/>
-  </svg>
+  <!-- Replace these with real PNG/SVG artwork -->
+  <img src="https://cdn-icons-png.flaticon.com/512/744/744465.png" class="balloon">
+  <img src="https://cdn-icons-png.flaticon.com/512/2437/2437557.png" class="castle">
+  <img src="https://cdn-icons-png.flaticon.com/512/414/414927.png" class="cloud">
 
-  <div class="info">
-    12 March<br>
-    7:00 PM onwards<br><br>
-    Motel Blue Sapphire<br>
-    Opposite Vaishali Mandapam<br>
-    Dehradun Road, Ram Nagar, Roorkee
-  </div>
-</section>
+</div>
 
-<!-- CASTLE SECTION -->
-<section id="castleSection">
-  <svg class="castle" viewBox="0 0 500 300">
-    <rect x="150" y="150" width="200" height="120" fill="#e8d9a1"/>
-    <polygon points="150,150 250,70 350,150" fill="#d4af37"/>
-    <rect x="230" y="190" width="40" height="80" fill="#b08d2f"/>
-  </svg>
-
-  <div class="title" style="font-size:45px;margin-top:20px;">You're Invited</div>
-</section>
-
-<!-- CLOUD SECTION -->
-<section id="cloudSection">
-  <svg class="cloud" viewBox="0 0 400 200">
-    <ellipse cx="150" cy="100" rx="100" ry="60" fill="#ffffff"/>
-    <ellipse cx="230" cy="100" rx="80" ry="50" fill="#ffffff"/>
-  </svg>
-
-  <div class="info">
-    With Love<br>
-    Harshit, Shavya & Family
-  </div>
-</section>
+<div class="spacer"></div>
 
 <script>
+
 gsap.registerPlugin(ScrollTrigger);
 
-/* HERO LAYERS PARALLAX */
-gsap.to(".layer1",{y:-100,scrollTrigger:{trigger:"#hero",scrub:true}});
-gsap.to(".layer2",{y:-150,scrollTrigger:{trigger:"#hero",scrub:true}});
-gsap.to(".layer3",{y:-200,scrollTrigger:{trigger:"#hero",scrub:true}});
-gsap.to(".layer4",{y:-250,scrollTrigger:{trigger:"#hero",scrub:true}});
+/* MASTER TIMELINE */
+let tl = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".spacer",
+    start: "top top",
+    end: "bottom bottom",
+    scrub: 1,
+    pin: "#stage"
+  }
+});
 
-/* BALLOON FLOAT */
-gsap.from(".balloon",{y:200,opacity:0,scrollTrigger:{
-  trigger:"#balloonSection",
-  start:"top 70%",
-  toggleActions:"play none none reverse"
-}});
+/* CAMERA DESCENT EFFECT */
+tl.to(".bg", {y:-300}, 0);
+tl.to(".stars", {y:-500}, 0);
+tl.to(".arch", {y:-700}, 0);
 
-/* CASTLE REVEAL */
-gsap.from(".castle",{scale:0.6,opacity:0,duration:1.5,scrollTrigger:{
-  trigger:"#castleSection",
-  start:"top 70%",
-  toggleActions:"play none none reverse"
-}});
+/* Text move up */
+tl.to(".title", {y:-800, opacity:0}, 0);
+tl.to(".subtitle", {y:-800, opacity:0}, 0);
 
-/* CLOUD REVEAL */
-gsap.from(".cloud",{y:150,opacity:0,duration:1.5,scrollTrigger:{
-  trigger:"#cloudSection",
-  start:"top 70%",
-  toggleActions:"play none none reverse"
-}});
+/* Balloon rises into frame */
+tl.fromTo(".balloon",
+  {y:200, opacity:0},
+  {y:-600, opacity:1},
+  0.5
+);
+
+/* Castle rises later */
+tl.fromTo(".castle",
+  {y:300, opacity:0},
+  {y:-900, opacity:1},
+  1.2
+);
+
+/* Cloud rises final */
+tl.fromTo(".cloud",
+  {y:300, opacity:0},
+  {y:-1100, opacity:1},
+  1.8
+);
+
 </script>
 
 </body>
