@@ -5,205 +5,174 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grace Turns One</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-body {
-    margin: 0;
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(to bottom, #fff5f8, #ffeef5);
-    overflow-x: hidden;
-    color: #6d4c57;
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(to bottom,#fff3f7,#ffe9f1);
+    overflow-x:hidden;
+    perspective:1200px;
 }
 
-/* CONFETTI CANVAS */
-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 999;
+/* GENERAL SECTIONS */
+section{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    position:relative;
+    text-align:center;
+    transform-style:preserve-3d;
 }
 
-/* HERO WITH PARALLAX */
-.hero {
-    height: 100vh;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    text-align: center;
-    perspective: 1200px;
+/* CURTAINS */
+.curtain{
+    position:fixed;
+    top:0;
+    width:50%;
+    height:100%;
+    background:linear-gradient(to bottom,#b3003c,#800026);
+    z-index:1000;
+    transition:2s ease;
+}
+.left{ left:0; }
+.right{ right:0; }
+
+body.loaded .left{ transform:translateX(-100%); }
+body.loaded .right{ transform:translateX(100%); }
+
+/* HERO TEXT */
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:70px;
+    background:linear-gradient(45deg,#d4af37,#f7e7a9);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.sub{
+    font-size:26px;
+    margin-top:10px;
+    color:#7a4b58;
 }
 
-.layer {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
+/* PARALLAX ELEMENTS */
+.parallax{
+    position:absolute;
+    width:300px;
+    transition:transform 0.2s linear;
 }
 
-.castle-back {
-    background-image: url('https://images.unsplash.com/photo-1509644851169-2acc08aa25b5');
-    transform: translateZ(-300px) scale(1.4);
-    z-index: 1;
+/* PARACHUTE */
+.parachute{
+    top:20%;
+    animation:float 5s ease-in-out infinite;
+}
+@keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-20px); }
 }
 
-.castle-front {
-    background-image: url('https://images.unsplash.com/photo-1520975922071-ae7bcd8c2c4b');
-    transform: translateZ(-100px) scale(1.2);
-    z-index: 2;
-    opacity: 0.6;
+/* CASTLE */
+.castle{
+    bottom:10%;
+    width:400px;
 }
 
-.hero-content {
-    position: relative;
-    z-index: 5;
+/* CLOUD */
+.cloud{
+    width:350px;
+    animation:cloudMove 6s ease-in-out infinite;
+}
+@keyframes cloudMove{
+    0%,100%{ transform:translateX(0); }
+    50%{ transform:translateX(40px); }
 }
 
-h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 60px;
-    background: linear-gradient(45deg,#d4af37,#f7e7a9);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.text-box{
+    background:white;
+    padding:30px 40px;
+    border-radius:20px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.1);
+    font-size:22px;
+    line-height:1.6;
+    transform:translateZ(50px);
 }
 
-section {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    padding: 40px;
-    text-align: center;
+/* FADE EFFECT */
+.fade{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1.2s ease;
 }
-
-.details {
-    background: white;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.1);
-    transition: 0.5s ease;
-}
-
-.details:hover {
-    transform: rotateY(10deg) rotateX(6deg);
-}
-
-.fade {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: 1.2s ease;
-}
-
-.fade.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.footer {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="confetti"></canvas>
+<div class="curtain left"></div>
+<div class="curtain right"></div>
 
-<section class="hero">
-    <div class="layer castle-back"></div>
-    <div class="layer castle-front"></div>
+<!-- HERO -->
+<section>
+    <h1>Grace Turns One</h1>
+    <div class="sub">Harshit & Shavya invite you</div>
+</section>
 
-    <div class="hero-content">
-        <h2>With immense joy & love</h2>
-        <h1>Grace Turns One</h1>
-        <p>Harshit & Shavya invite you</p>
+<!-- PARACHUTE SECTION -->
+<section class="fade">
+    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" class="parallax parachute">
+    <div class="text-box">
+        12 March<br>
+        7:00 PM onwards<br><br>
+        Motel Blue Sapphire<br>
+        Opposite Vaishali Mandapam<br>
+        Dehradun Road, Ram Nagar, Roorkee
     </div>
 </section>
 
+<!-- CASTLE SECTION -->
 <section class="fade">
-    <div class="details">
-        <h2>12th March</h2>
-        <p>7:00 PM onwards</p>
-        <p>Motel Blue Sapphire</p>
-        <p>Opposite Vaishali Mandapam</p>
-        <p>Dehradun Road, Ram Nagar, Roorkee</p>
+    <img src="https://cdn-icons-png.flaticon.com/512/2437/2437557.png" class="parallax castle">
+    <h1 style="font-size:50px;margin-top:30px;">You're Invited</h1>
+</section>
+
+<!-- CLOUD SECTION -->
+<section class="fade">
+    <img src="https://cdn-icons-png.flaticon.com/512/414/414927.png" class="cloud">
+    <div class="text-box">
+        With Love<br>
+        Harshit, Shavya & Family
     </div>
-</section>
-
-<section class="fade">
-    <h2>Join us for an enchanting evening</h2>
-    <p>Filled with love, laughter and magical moments.</p>
-</section>
-
-<section class="footer">
-    With Love,<br>
-    Harshit, Shavya & Family
 </section>
 
 <script>
-/* CONFETTI */
-const canvas = document.getElementById("confetti");
-const ctx = canvas.getContext("2d");
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+/* CURTAIN OPEN */
+window.onload=function(){
+    document.body.classList.add("loaded");
+};
 
-let pieces = [];
-for (let i = 0; i < 150; i++) {
-    pieces.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 6 + 2,
-        d: Math.random() * 50,
-        color: ["#f7e7a9","#ffd1dc","#d4af37","#ffffff"][Math.floor(Math.random()*4)]
-    });
-}
-
-function drawConfetti() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach(p => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-    });
-    updateConfetti();
-}
-
-function updateConfetti() {
-    pieces.forEach(p => {
-        p.y += 2;
-        if (p.y > canvas.height) {
-            p.y = 0;
-            p.x = Math.random() * canvas.width;
-        }
-    });
-}
-
-setInterval(drawConfetti, 20);
-
-/* PARALLAX SCROLL */
-window.addEventListener("scroll", () => {
-    let scroll = window.scrollY;
-    document.querySelector(".castle-back").style.transform =
-        "translateZ(-300px) scale(1.4) translateY(" + scroll * 0.3 + "px)";
-    document.querySelector(".castle-front").style.transform =
-        "translateZ(-100px) scale(1.2) translateY(" + scroll * 0.5 + "px)";
-});
-
-/* FADE REVEAL */
-const fades = document.querySelectorAll(".fade");
-window.addEventListener("scroll", () => {
-    fades.forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+/* SCROLL FADE */
+const fades=document.querySelectorAll(".fade");
+window.addEventListener("scroll",()=>{
+    fades.forEach(el=>{
+        if(el.getBoundingClientRect().top<window.innerHeight-100){
             el.classList.add("show");
         }
+    });
+});
+
+/* PARALLAX DEPTH */
+window.addEventListener("scroll",()=>{
+    const scrollY=window.scrollY;
+    document.querySelectorAll(".parallax").forEach(el=>{
+        el.style.transform="translateY("+scrollY*0.2+"px) translateZ(50px)";
     });
 });
 </script>
