@@ -5,18 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grace Turns One</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
 
 <style>
+*{margin:0;padding:0;box-sizing:border-box;}
 body{
-    margin:0;
     font-family:'Poppins',sans-serif;
-    background:linear-gradient(to bottom,#fff3f7,#ffe9f1);
+    background:radial-gradient(circle at center,#0c1c3d,#050b1f 70%);
+    color:white;
     overflow-x:hidden;
-    perspective:1200px;
 }
 
-/* GENERAL SECTIONS */
+/* FLOATING GREEN PARTICLES */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* GENERAL SECTION */
 section{
     height:100vh;
     display:flex;
@@ -24,111 +32,113 @@ section{
     align-items:center;
     flex-direction:column;
     position:relative;
-    text-align:center;
-    transform-style:preserve-3d;
+    perspective:1200px;
 }
 
-/* CURTAINS */
-.curtain{
-    position:fixed;
+/* STAGE TOP LAYER */
+.stage-top{
+    position:absolute;
     top:0;
-    width:50%;
-    height:100%;
-    background:linear-gradient(to bottom,#b3003c,#800026);
-    z-index:1000;
-    transition:2s ease;
+    width:100%;
+    height:45%;
+    background:linear-gradient(to bottom,#2a4c91,#1c2f60);
+    border-bottom-left-radius:100% 30%;
+    border-bottom-right-radius:100% 30%;
+    transform:translateZ(-100px);
 }
-.left{ left:0; }
-.right{ right:0; }
 
-body.loaded .left{ transform:translateX(-100%); }
-body.loaded .right{ transform:translateX(100%); }
+/* STAGE BOTTOM */
+.stage-bottom{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:40%;
+    background:linear-gradient(to top,#10224a,#1b3b7a);
+    border-top-left-radius:100% 30%;
+    border-top-right-radius:100% 30%;
+    transform:translateZ(-80px);
+}
 
-/* HERO TEXT */
-h1{
+/* GOLD TEXT */
+.gold{
     font-family:'Playfair Display',serif;
-    font-size:70px;
+    font-size:60px;
     background:linear-gradient(45deg,#d4af37,#f7e7a9);
     -webkit-background-clip:text;
     -webkit-text-fill-color:transparent;
+    text-align:center;
 }
+
 .sub{
-    font-size:26px;
+    font-size:22px;
     margin-top:10px;
-    color:#7a4b58;
+    opacity:0.8;
 }
 
-/* PARALLAX ELEMENTS */
-.parallax{
+/* BALLOON */
+.balloon{
     position:absolute;
-    width:300px;
-    transition:transform 0.2s linear;
-}
-
-/* PARACHUTE */
-.parachute{
-    top:20%;
-    animation:float 5s ease-in-out infinite;
+    width:160px;
+    animation:float 6s ease-in-out infinite;
 }
 @keyframes float{
-    0%,100%{ transform:translateY(0); }
-    50%{ transform:translateY(-20px); }
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-25px);}
 }
 
 /* CASTLE */
 .castle{
-    bottom:10%;
-    width:400px;
+    width:350px;
+    opacity:0;
+    transform:translateY(100px) scale(0.8);
+    transition:1.5s ease;
+}
+.castle.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
 }
 
 /* CLOUD */
 .cloud{
-    width:350px;
-    animation:cloudMove 6s ease-in-out infinite;
-}
-@keyframes cloudMove{
-    0%,100%{ transform:translateX(0); }
-    50%{ transform:translateX(40px); }
-}
-
-.text-box{
-    background:white;
-    padding:30px 40px;
-    border-radius:20px;
-    box-shadow:0 25px 60px rgba(0,0,0,0.1);
-    font-size:22px;
-    line-height:1.6;
-    transform:translateZ(50px);
-}
-
-/* FADE EFFECT */
-.fade{
+    width:300px;
     opacity:0;
-    transform:translateY(50px);
-    transition:1.2s ease;
+    transform:translateY(100px);
+    transition:1.5s ease;
 }
-.fade.show{
+.cloud.show{
     opacity:1;
     transform:translateY(0);
+}
+
+/* INFO BOX */
+.info{
+    background:rgba(255,255,255,0.1);
+    padding:30px 40px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    font-size:20px;
+    text-align:center;
 }
 </style>
 </head>
 
 <body>
 
-<div class="curtain left"></div>
-<div class="curtain right"></div>
+<canvas id="particles"></canvas>
 
-<!-- HERO -->
+<!-- HERO SECTION -->
 <section>
-    <h1>Grace Turns One</h1>
+    <div class="stage-top"></div>
+    <div class="stage-bottom"></div>
+
+    <div class="gold">Grace Turns One</div>
     <div class="sub">Harshit & Shavya invite you</div>
 </section>
 
-<!-- PARACHUTE SECTION -->
-<section class="fade">
-    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" class="parallax parachute">
-    <div class="text-box">
+<!-- BALLOON SECTION -->
+<section>
+    <img src="https://cdn-icons-png.flaticon.com/512/744/744465.png" class="balloon">
+    <div class="info">
         12 March<br>
         7:00 PM onwards<br><br>
         Motel Blue Sapphire<br>
@@ -138,42 +148,62 @@ h1{
 </section>
 
 <!-- CASTLE SECTION -->
-<section class="fade">
-    <img src="https://cdn-icons-png.flaticon.com/512/2437/2437557.png" class="parallax castle">
-    <h1 style="font-size:50px;margin-top:30px;">You're Invited</h1>
+<section>
+    <img src="https://cdn-icons-png.flaticon.com/512/2437/2437557.png" class="castle" id="castle">
+    <div class="gold" style="font-size:40px;margin-top:20px;">You're Invited</div>
 </section>
 
 <!-- CLOUD SECTION -->
-<section class="fade">
-    <img src="https://cdn-icons-png.flaticon.com/512/414/414927.png" class="cloud">
-    <div class="text-box">
+<section>
+    <img src="https://cdn-icons-png.flaticon.com/512/414/414927.png" class="cloud" id="cloud">
+    <div class="info" style="margin-top:20px;">
         With Love<br>
         Harshit, Shavya & Family
     </div>
 </section>
 
 <script>
-/* CURTAIN OPEN */
-window.onload=function(){
-    document.body.classList.add("loaded");
-};
+/* GREEN FLOATING PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
 
-/* SCROLL FADE */
-const fades=document.querySelectorAll(".fade");
-window.addEventListener("scroll",()=>{
-    fades.forEach(el=>{
-        if(el.getBoundingClientRect().top<window.innerHeight-100){
-            el.classList.add("show");
-        }
+let particles=[];
+for(let i=0;i<80;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*3+1,
+        d:Math.random()*50
     });
-});
+}
 
-/* PARALLAX DEPTH */
-window.addEventListener("scroll",()=>{
-    const scrollY=window.scrollY;
-    document.querySelectorAll(".parallax").forEach(el=>{
-        el.style.transform="translateY("+scrollY*0.2+"px) translateZ(50px)";
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="rgba(0,255,120,0.7)";
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+        p.y+=0.5;
+        if(p.y>canvas.height)p.y=0;
     });
+    requestAnimationFrame(draw);
+}
+draw();
+
+/* SCROLL TRIGGERS */
+window.addEventListener("scroll",()=>{
+    let castle=document.getElementById("castle");
+    let cloud=document.getElementById("cloud");
+
+    if(castle.getBoundingClientRect().top<window.innerHeight-100){
+        castle.classList.add("show");
+    }
+    if(cloud.getBoundingClientRect().top<window.innerHeight-100){
+        cloud.classList.add("show");
+    }
 });
 </script>
 
